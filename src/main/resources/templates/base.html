@@ -3,25 +3,41 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>Mrudul | Home</title>
-    <link rel="stylesheet" href="static/tufte.css" />
-    <link rel="stylesheet" href="static/override.css" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:type" content="{{ogType}}" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="static/prism.css" rel="stylesheet" />
-    <link rel="apple-touch-icon" sizes="180x180" href="static/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="static/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="static/favicon-16x16.png">
-    <link rel="manifest" href="static/site.webmanifest">
+    <link rel="stylesheet" href="/static/tufte.css" />
+    <link rel="stylesheet" href="/static/override.css" />
+    <link rel="stylesheet" href="/static/prism.css" />
+    <link rel="alternate" type="application/rss+xml" title="Mrudul Patil" href="/feed.xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+    <link rel="manifest" href="/static/site.webmanifest">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
 </head>
 
 <body>
 
 <header>
-    <nav class="group">
+    <nav class="group" aria-label="Main navigation">
         <ul>
-            <li><a href="/about" class="{{activeHome}}">Home</a></li>
+            <li><a href="/" class="{{activeHome}}">Home</a></li>
             <li><a href="/posts" class="{{activePosts}}">Posts</a></li>
         </ul>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
     </nav>
 </header>
 <article>
@@ -30,20 +46,34 @@
         <hr>
         <p>Thanks for stopping by! Feel free to reach out.</p>
         <p class="social">
-            <a href="https://github.com/mrudulpatil18"><img src="static/github.svg" alt="Github Logo"></a>
-            <a href="https://www.linkedin.com/in/mrudul-patil-b8502b223/"><img src="static/linkedin.svg" alt="Linkedin Logo"></a>
-            <a href="mailto:mrudulsp.45@gmail.com"><img src="static/mail.svg" alt="Mail Logo" ></a>
+            <a href="https://github.com/mrudulpatil18" aria-label="GitHub"><img src="/static/github.svg" alt="GitHub"></a>
+            <a href="https://www.linkedin.com/in/mrudul-patil-b8502b223/" aria-label="LinkedIn"><img src="/static/linkedin.svg" alt="LinkedIn"></a>
+            <a href="mailto:mrudulsp.45@gmail.com" aria-label="Email"><img src="/static/mail.svg" alt="Email"></a>
         </p>
     </section>
-
 </article>
 <footer>
-    <span class="credits">© 2025
-      Mrudul Patil
-    </span>
-    </div>
+    <span class="credits">&copy; {{year}} Mrudul Patil</span>
 </footer>
 
+<script>
+    (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        function updateLabel(theme) {
+            btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+            btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+        }
+        var current = document.documentElement.getAttribute('data-theme') || 'light';
+        updateLabel(current);
+        btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            updateLabel(next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+    })();
+</script>
 <script src="https://unpkg.com/prismjs@1.30.0/components/prism-core.min.js"></script>
 <script src="https://unpkg.com/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
 </body>

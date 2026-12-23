@@ -41,11 +41,13 @@ jobs:
         run: mvn exec:java
 
       - name: Upload dist/ as artifact for deployment
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     environment:

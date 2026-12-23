@@ -12,9 +12,9 @@
         <dependency>
             <groupId>com.ssmp</groupId>
             <artifactId>ssmp</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/lib/ssmp-1.0.1.jar</systemPath>
+            <systemPath>${project.basedir}/lib/ssmp-1.0.2.jar</systemPath>
         </dependency>
     </dependencies>
 
@@ -34,26 +34,26 @@
             </plugin>
 
             <!-- Exec plugin to run your Main class with correct classpath -->
-           <plugin>
-                    <groupId>org.codehaus.mojo</groupId>
-                    <artifactId>exec-maven-plugin</artifactId>
-                    <version>3.1.0</version>
-                    <executions>
-                      <execution>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
                         <goals>
-                          <goal>java</goal>
+                            <goal>java</goal>
                         </goals>
-                      </execution>
-                    </executions>
-                    <configuration>
-                      <mainClass>com.ssg.Main</mainClass>
-                      <classpathScope>runtime</classpathScope>
-                      <includePluginDependencies>true</includePluginDependencies>
-                      <additionalClasspathElements>
-                        <additionalClasspathElement>${project.basedir}/lib/ssmp-1.0.1.jar</additionalClasspathElement>
-                      </additionalClasspathElements>
-                    </configuration>
-                  </plugin>
+                    </execution>
+                </executions>
+                <configuration>
+                    <mainClass>com.ssg.Main</mainClass>
+                    <classpathScope>runtime</classpathScope>
+                    <includePluginDependencies>true</includePluginDependencies>
+                    <additionalClasspathElements>
+                        <additionalClasspathElement>${project.basedir}/lib/ssmp-1.0.2.jar</additionalClasspathElement>
+                    </additionalClasspathElements>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>

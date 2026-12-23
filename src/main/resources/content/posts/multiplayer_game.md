@@ -1,6 +1,7 @@
 ---
 title: Building a Multiplayer Maze Game
 date: 2025-05-14
+description: Building MoonRift, a real-time multiplayer isometric maze game from scratch using Java WebSockets, Hunt-and-Kill generation, and HTML Canvas.
 ---
 
 # Building a Multiplayer Maze Game
@@ -28,7 +29,7 @@ To amplify the multiplayer feel, I added a twist: every time a player finishes a
 
 ### Tech Stack
 
-Professionally, I work with **Java and Spring Boot.** So it was a natural choice server-side logic, handling multiplayer communication and maze generation. For the visual aspect, I opted for **a browser-based game** for easy access. My self-imposed rules meant I'd be using **HTML, CSS and JS-Canvas** to implement the UI.
+Professionally, I work with **Java and Spring Boot.** So it was a natural choice for server-side logic, handling multiplayer communication and maze generation. For the visual aspect, I opted for **a browser-based game** for easy access. My self-imposed rules meant I'd be using **HTML, CSS and JS-Canvas** to implement the UI.
 
 ## Implementation - Bringing the Maze to Life
 
@@ -52,15 +53,14 @@ In my current implementation, I search for the longest path from the start point
 
 Here's a snippet of maze generation logic:
 
-```
+```java
 Maze generateMaze(int width, int height, Coordinate startCoordinate) {
         Coordinate currentCell = startCoordinate;
         Set<Coordinate> visited = new HashSet<>();
         Set<Coordinate> nonVisited = initializeNonVisited(width, height);
         Maze maze = new Maze(width, height);
 
-        
-        *if*(startCoordinate == null){
+        if (startCoordinate == null) {
             currentCell = getRandomCell(width, height);
         }
 
@@ -109,11 +109,11 @@ Awesome! Now that we can generate mazes of any size, let's get to the core of th
 
 ### Sockets: multiplayer holy grail
 
-I decided to utilize WebSockets==WebSockets are a communication protocol that enables full-duplex, bidirectional communication between a client and a server over a single, persistent connection. [RFC6455](https://datatracker.ietf.org/doc/html/rfc6455)==, conveniently available through The Spring Framework.
+I decided to utilize WebSockets==WebSockets are a communication protocol that enables full-duplex, bidirectional communication between a client and a server over a single, persistent connection. [RFC6455](https://datatracker.ietf.org/doc/html/rfc6455)==, conveniently available through the Spring Framework.
 
 First, we need to set up a configuration bean with `@EnableWebSocket` which implements `WebSocketConfigurer` interface. This interface is key for registering `WebSocketHandler` with necessary path mapping.==[Spring Websocket API](https://docs.spring.io/spring-framework/reference/web/websocket/server.html)==
 
-```
+```java
 @Configuration
 @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer {
@@ -127,7 +127,7 @@ public class WebSocketConfig implements WebSocketConfigurer {
 }
 ```
 
-Next, we also need to set up a `WebSocketHandler` Spring bean using `WebSocketHandler` Interface.This interface provides several useful methods:
+Next, we also need to set up a `WebSocketHandler` Spring bean using `WebSocketHandler` Interface. This interface provides several useful methods:
 
 - `afterConnectionEstablished(WebSocketSession session)`: Called after a new WebSocket session has been established.
 
@@ -161,9 +161,9 @@ I built the initial game loop using TypeScript and Canvas. My first thought was 
 
 I was pretty happy with it, but I really wanted to bring a 3D element to the game to make it feel more alive and aesthetically pleasing. While scrolling through Google Images for inspiration, an isometric view maze caught my eye. Visualizing paths in an isometric style would add another dimension to my game while looking incredibly cool.
 
-I dove down a rabbit hole to understand the math behind isometric games==I had played a fair share of isometric games before. But this was a humbling experience, when i realised how much work goes into such games. Refer this [article](https://pikuma.com/blog/isometric-projection-in-games) to understand the Maths behind how it works.== and how to implement it. I then created isometric (3D-like) visuals for the maze by building isometric 3D blocks and arranging them to form the maze.
+I dove down a rabbit hole to understand the math behind isometric games==I had played a fair share of isometric games before. But this was a humbling experience, when I realised how much work goes into such games. Refer this [article](https://pikuma.com/blog/isometric-projection-in-games) to understand the maths behind how it works.== and how to implement it. I then created isometric (3D-like) visuals for the maze by building isometric 3D blocks and arranging them to form the maze.
 
-However, I ran into a challenge: my grids were "thin-walled." This means my backend maze representation only tracked walkable cells. For an isometric view, I needed to convert these to "thick-walled" mazes, where walls are explicitly made of blocks.==some random [internet exchange](https://gamedev.stackexchange.com/questions/142524/how-do-you-create-a-perfect-maze-with-walls-that-are-as-thick-as-the-other-tiles) had already solved this with for me already.== I faced a dilemma: should I convert my backend to understand and generate thick-walled mazes, or keep it as a frontend-only visualization? The problem was that player moves in a thick-walled maze would mean something different in a thin-walled one, effectively doubling the grid size.
+However, I ran into a challenge: my grids were "thin-walled." This means my backend maze representation only tracked walkable cells. For an isometric view, I needed to convert these to "thick-walled" mazes, where walls are explicitly made of blocks.==some random [internet exchange](https://gamedev.stackexchange.com/questions/142524/how-do-you-create-a-perfect-maze-with-walls-that-are-as-thick-as-the-other-tiles) had already solved this for me.== I faced a dilemma: should I convert my backend to understand and generate thick-walled mazes, or keep it as a frontend-only visualization? The problem was that player moves in a thick-walled maze would mean something different in a thin-walled one, effectively doubling the grid size.
 
 Ultimately, I decided to create a layer in the frontend to **convert coordinates from the thick-walled (visual) version to the thin-walled (backend) version** before communicating with the server. I battled a bunch of wacky bugs and issues during this process, but finally got it working!
 
@@ -176,7 +176,7 @@ Scrolling through more isometric games for inspiration, I loved how some were de
 
 To use them, I had to change a ton of my implementation to utilize tiles instead of cubes for creating the maze and its surrounding environment. The start cell became a **Mage / Wizard**, and the goal was to reach a towering structure.
 
-Another tough challenge was keeping the map centered on the screen and ensuring the entire maze was visible at all times. After a lot of trial and error and some math, I ended up with a decent camera implementation to handle it. I initially planned to allow zooming in and out and moving around the tile-map with a mouse, but I decided to scrap that for now==i keep under-appreciating the efforts that went in making the game look as interesting, smooth and snappy as possible, so here's me reminding you again==.
+Another tough challenge was keeping the map centered on the screen and ensuring the entire maze was visible at all times. After a lot of trial and error and some math, I ended up with a decent camera implementation to handle it. I initially planned to allow zooming in and out and moving around the tile-map with a mouse, but I decided to scrap that for now==I keep under-appreciating the efforts that went into making the game look as interesting, smooth and snappy as possible, so here's me reminding you again==.
 
 I even added a few animations for fun (though, full disclosure, they’re still a bit buggy!).
 
@@ -184,7 +184,7 @@ Here's how it looks now:
 
 ![Final Maze design](third.png)
 
-Oh, and i did add a title screen too !
+Oh, and I did add a title screen too!
 
 ![Game title screen](title.png)
 
