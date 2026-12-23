@@ -118,16 +118,15 @@ h3:hover {
 .theme-toggle {
   float: right;
   margin-top: 1.5rem;
-  padding: 0;
+  padding: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   color: var(--text-color);
-  font-family: inherit;
-  font-size: 1.1rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   cursor: pointer;
-  opacity: 0.75;
+  opacity: 0.7;
   transition: color 0.2s ease, opacity 0.2s ease;
 }
 
@@ -135,6 +134,18 @@ h3:hover {
 .theme-toggle:focus-visible {
   color: var(--accent-color);
   opacity: 1;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .social a img {
